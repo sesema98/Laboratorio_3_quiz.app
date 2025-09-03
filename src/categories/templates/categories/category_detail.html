@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+<p>{{ category.description }}</p>
+
+<h2>Exámenes en esta categoría</h2>
+<ul>
+    {% for exam in exams %}
+        <li><a href="{% url 'exam_detail' exam.id %}">{{ exam.title }}</a></li>
+    {% empty %}
+        <li>No hay exámenes en esta categoría.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
